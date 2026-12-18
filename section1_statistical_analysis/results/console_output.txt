@@ -1,0 +1,76 @@
+===== DATA QUALITY =====
+                     check   count
+               Raw records 1000209
+            Missing values       0
+       Ratings outside 1-5       0
+Duplicate user-movie pairs       0
+    Records after cleaning 1000209
+
+===== TASK 1: USER / ITEM STATISTICS =====
+         variable  count   mean    std  min  p25  median   p75    max
+ Ratings per user   6040 165.60 192.75 20.0 44.0    96.0 208.0 2314.0
+Ratings per movie   3706 269.89 384.05  1.0 33.0   123.5 350.0 3428.0
+Overall mean rating        : 3.582
+Mean of users' averages    : 3.703
+Mean of movies' averages   : 3.239
+        number_of_ratings  percentage
+rating                               
+1                   56174        5.62
+2                  107557       10.75
+3                  261197       26.11
+4                  348971       34.89
+5                  226310       22.63
+
+===== TASK 2: SPARSITY AND DENSITY =====
+                 measure        value
+               Users (m) 6.040000e+03
+              Movies (n) 3.706000e+03
+   Observed ratings (Nr) 1.000209e+06
+Possible ratings (m x n) 2.238424e+07
+             Density (%) 4.468363e+00
+            Sparsity (%) 9.553164e+01
+  Density + Sparsity (%) 1.000000e+02
+
+===== TASK 3: RATING DISTRIBUTION SHAPE =====
+Skewness: -0.554; share of 1-2 stars: 16.37%; share of 4-5 stars: 57.52%
+
+===== TASK 4: TOP 10% MOST-RATED MOVIES =====
+Movies in top 10%: 371; ratings: 444634; share: 44.45%
+
+===== TASKS 5-6: USER RATING CATEGORIES =====
+          number_of_users  mean_ratings  median_ratings  percentage_of_users
+category                                                                    
+Strict                360        274.84           150.5                 5.96
+Moderate             4136        177.67           105.0                68.48
+Generous             1544        107.78            67.0                25.56
+
+===== TASK 7: ACTIVITY VS AVERAGE RATING =====
+Pearson r = -0.2423; Spearman rho = -0.2093; Pearson r with log10(n) = -0.2175
+                   users  min_ratings  max_ratings  mean_user_average
+activity_quartile                                                    
+Q1 (lowest)         1522           20           44              3.772
+Q2                  1516           45           96              3.770
+Q3                  1499           97          208              3.725
+Q4 (highest)        1503          209         2314              3.541
+
+===== TASK 8: SIMILAR AVERAGES, DIFFERENT HISTORIES =====
+         number_of_ratings  average_rating  ...  pct_rated_4  pct_rated_5
+user_id                                     ...                          
+1793                   287           3.401  ...       37.979       19.861
+123                    608           3.401  ...       40.461        6.579
+4742                   249           3.402  ...       33.333       13.253
+
+[3 rows x 8 columns]
+Max difference between the three averages: 0.0009
+ user_a  user_b  common_movies  jaccard  pearson_on_common  mean_abs_difference  share_exact_agreement_pct
+   1793     123            145    0.193              0.174                0.869                     31.724
+   1793    4742             78    0.170              0.234                0.936                     26.923
+    123    4742            136    0.189              0.200                0.706                     44.118
+
+===== EVIDENCE FOR AND =====
+ item_id                  title  number_of_ratings  average_rating  rating_std  std_error
+    3233   Smashing Time (1967)                  2          5.0000      0.0000        NaN
+    2858 American Beauty (1999)               3428          4.3174      0.9751     0.0167
+Movies with a perfect 5.0 average: 10 (10 of them with <= 3 ratings)
+
+All Section 1 Part 1 results saved to: results

@@ -1,0 +1,2 @@
+spearman_cos_vs_jaccard,spearman_cos_vs_corated,pairs_high_cosine,high_cosine_and_high_jaccard,high_cosine_and_jaccard_below_0.05,share_high_cosine_with_low_jaccard,pairs_high_jaccard,mean_cosine_high_jaccard,mean_cosine_all
+-0.12525831370576437,-0.2480308218506125,95386,328,49362,0.5174973266517099,777,0.9448694043976646,0.9478042173822058

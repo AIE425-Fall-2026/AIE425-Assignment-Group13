@@ -1,0 +1,4 @@
+user_a,user_b,common_movies,jaccard,pearson_on_common,mean_abs_difference,share_exact_agreement_pct
+1793,123,145,0.193,0.174,0.869,31.724
+1793,4742,78,0.17,0.234,0.936,26.923
+123,4742,136,0.189,0.2,0.706,44.118

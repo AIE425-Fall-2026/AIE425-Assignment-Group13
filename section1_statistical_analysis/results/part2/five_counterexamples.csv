@@ -1,0 +1,6 @@
+counterexample,target_user,candidate_user,co_rated,raw_cosine,jaccard,n_target,n_candidate,category,mean_abs_rating_diff,co_over_min_history,cos_first_3_common_items,cos_all_common_items,drop,items_first3,ratings_u_first3,ratings_v_first3,cos_with_3_co,cand_3,cos_with_30plus_co,co_30plus,cand_30
+CE1 low overlap / cosine ~1,122.0,89.0,2.0,1.0,0.03636363636363636,42.0,15.0,low_overlap_high_cosine,,,,,,,,,,,,,
+CE2 cosine 1.0 with Jaccard < 0.05,3519.0,4187.0,2.0,1.0,0.0033222591362126247,548.0,56.0,,,,,,,,,,,,,,
+"CE3 high agreement, low relative overlap (Task 7)",3993.0,4986.0,9.0,1.0,0.031141868512110725,277.0,21.0,,0.0,0.42857142857142855,,,,,,,,,,,
+CE4 more co-ratings -> lower cosine,2233.0,3441.0,30.0,,,,,,,,0.9901475429766744,0.8369079202727328,0.15323962270394165,"[215, 347, 370]","[3.0, 4.0, 3.0]","[2.0, 2.0, 2.0]",,,,,
+CE5 3-co-rating neighbour beats 30+ neighbour on raw cosine,122.0,,,,,,,,,,,,,,,,1.0,66.0,0.9476071869034493,30.0,509.0

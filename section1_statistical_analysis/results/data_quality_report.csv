@@ -1,0 +1,6 @@
+check,count
+Raw records,1000209
+Missing values,0
+Ratings outside 1-5,0
+Duplicate user-movie pairs,0
+Records after cleaning,1000209

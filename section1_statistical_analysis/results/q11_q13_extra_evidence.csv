@@ -1,0 +1,5 @@
+measure,value
+Skewness of rating values,-0.5536090572523489
+Movies with 5.0 average,10.0
+...of which with <= 3 ratings,10.0
+Mean rating SD across movies with >= 50 ratings,0.9956231655468539

@@ -1,0 +1,5 @@
+activity_quartile,users,min_ratings,max_ratings,mean_user_average
+Q1 (lowest),1522,20,44,3.772
+Q2,1516,45,96,3.77
+Q3,1499,97,208,3.725
+Q4 (highest),1503,209,2314,3.541

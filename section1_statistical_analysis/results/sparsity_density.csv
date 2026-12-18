@@ -1,0 +1,8 @@
+measure,value
+Users (m),6040.0
+Movies (n),3706.0
+Observed ratings (Nr),1000209.0
+Possible ratings (m x n),22384240.0
+Density (%),4.468363
+Sparsity (%),95.531637
+Density + Sparsity (%),100.0
