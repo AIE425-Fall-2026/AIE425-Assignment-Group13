@@ -1,0 +1,9 @@
+{
+  "K_elbow": 15,
+  "K_silhouette": 5,
+  "silhouette_at_elbow": 0.22799671298971394,
+  "best_silhouette": 0.24999959805508043,
+  "K_selected": 15,
+  "rule": "K_elbow if silhouette(K_elbow) >= 0.90*max silhouette else K_silhouette",
+  "agree": false
+}

@@ -1,0 +1,11 @@
+{
+  "recommended_on_demand_scenario": "Global user-based CF",
+  "recommended_precomputed_scenario": "Global item-based CF",
+  "rule": "Rule: keep configurations with coverage >= 99 %; the most accurate one (lowest MAE on common pairs) is the reference; every configuration whose MAE is NOT significantly worse than the reference (paired bootstrap 95 % CI) is acceptable; among the acceptable ones choose the lowest measured online runtime.",
+  "acceptable": [
+    "Global user-based CF",
+    "Global item-based CF"
+  ],
+  "cheapest": "Strict clustering user CF",
+  "most_accurate": "Global item-based CF"
+}

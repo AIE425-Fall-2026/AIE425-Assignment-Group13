@@ -1,0 +1,70 @@
+STEP 0 validation sweep (global user-based, mean-centred cosine, k=10):
+  beta  n_pred  coverage    MAE   RMSE
+    0     945     100.0 0.7612 0.9563
+   10     945     100.0 0.7259 0.9187
+   20     945     100.0 0.7227 0.9284
+   40     945     100.0 0.7291 0.9381
+Selected beta = 20 (from group_config.json )
+Clusters taken from: Member 3 results (section3_clustering_cf/kmeans/results/cluster_assignments_all_K.csv)
+
+K-means quality (training features):
+  K     WCSS  silhouette  min_cluster  max_cluster
+ 5 6796.646       0.250          731         1642
+10 4507.596       0.234          340          830
+15 3515.425       0.228          163          579
+20 2948.052       0.229           68          511
+30 2271.868       0.226           11          348
+50 1628.668       0.231           17          209
+Primary K = 15 from group_config.json (Member 3's decision)
+
+Test requests |E| = 1258  ( 30 target users )
+
+TASK 3/4: average NP@10 by K:
+  K  avg_NP10  std_NP10  min_NP10  avg_candidate_removed_pct  users_outside_beats_inside  random_expectation_NP10  lift_over_random
+ 5     0.167     0.177       0.0                     79.805                          26                    0.202             0.825
+10     0.157     0.170       0.0                     89.163                          25                    0.108             1.446
+15     0.097     0.130       0.0                     92.229                          28                    0.078             1.244
+20     0.073     0.114       0.0                     94.168                          28                    0.058             1.257
+30     0.037     0.072       0.0                     96.217                          28                    0.038             0.969
+50     0.020     0.048       0.0                     97.742                          29                    0.023             0.886
+
+TASK 8: boundary-relaxation selection on validation (tau=0.20, c_near=3, K=15):
+  r_outside  n_pred  coverage    MAE   RMSE  strict_MAE
+         0     935   98.9418 0.7325 0.9482      0.7325
+         1     935   98.9418 0.7281 0.9440      0.7325
+         2     935   98.9418 0.7277 0.9422      0.7325
+         3     936   99.0476 0.7274 0.9375      0.7325
+         5     936   99.0476 0.7294 0.9387      0.7325
+Selected r = 3
+
+TASK 9 (K=15, beta=20, k=20, r=3):
+ method                         Global CF  Strict clustering  Boundary-relaxed
+requested                           1258               1258              1258
+successful                          1258               1251              1252
+coverage_%                         100.0            99.4436           99.5231
+MAE_own_subset                    0.7298             0.7467            0.7421
+RMSE_own_subset                   0.9409             0.9605            0.9613
+common_pairs                        1251               1251              1251
+MAE_common                        0.7276             0.7467            0.7395
+RMSE_common                        0.939             0.9605             0.955
+similarity_computations         181170.0            14078.0           57326.0
+sim_time_s                        0.6586             0.1141            0.3583
+pred_time_s                       0.2086             0.1073            0.1075
+total_time_s                      0.8672             0.2214            0.4657
+reduction_in_sims_vs_global_%        0.0            92.2294           68.3579
+time_reduction_vs_global_%           0.0            74.4726           46.2965
+
+TASK 5/6: five lowest-NP users:
+  user_id  NP@10  cluster_size  cov_global  cov_strict  MAE_global_common  MAE_strict_common  MAE_relaxed_common
+     122    0.0           163         1.0       1.000              0.733              0.881               0.626
+     885    0.0           535         1.0       0.938              0.425              0.594               0.488
+    1194    0.0           439         1.0       1.000              0.629              0.642               0.645
+    1584    0.0           439         1.0       1.000              0.862              0.890               0.895
+    1942    0.0           163         1.0       0.938              1.002              1.009               0.955
+
+TASK 7: {'n_users': 30, 'spearman_NP_vs_MAE_strict': np.float64(-0.3182), 'p_NP_vs_MAE_strict': np.float64(0.0866), 'spearman_NP_vs_deltaMAE(strict-global)': np.float64(0.0879), 'p_NP_vs_deltaMAE': np.float64(0.6441), 'mean_deltaMAE_lowest_third_NP': np.float64(0.046), 'mean_deltaMAE_highest_third_NP': np.float64(0.0196), 'mean_NP': np.float64(0.0967), 'pooled_n': 180, 'pooled_spearman_NP_vs_deltaMAE': np.float64(-0.1037), 'pooled_p': np.float64(0.1661)}
+
+: users improved by relaxation: 18 worsened: 12 unchanged: 0 of 30
+: targets (K=15) whose most similar user is OUTSIDE their cluster: 28 / 30
+
+All outputs saved in section3_clustering_cf/neighbor_preservation/results

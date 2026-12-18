@@ -1,0 +1,103 @@
+==========================================================================================
+Section 3 Part 3 - computational complexity
+users m = 6040, items n = 3706, training ratings = 800195, target users = 30
+configuration: beta = 20, k = 20, primary K = 15, boundary relaxation r = 3, tau = 0.2, C_NEAR = 3
+==========================================================================================
+
+TASKS 1-4: C_global = m(m-1)/2 = 18,237,780
+ K  C_cluster  reduction_%  reduction_factor  max_over_mean  imbalance_penalty_C_over_balanced
+ 5    3925199       78.478             4.646          1.359                              1.077
+10    1974343       89.174             9.237          1.374                              1.084
+15    1342015       92.642            13.590          1.438                              1.106
+20    1036856       94.315            17.590          1.692                              1.141
+30     702457       96.148            25.963          1.728                              1.161
+50     418599       97.705            43.569          1.730                              1.157
+sanity check: block all-pairs similarity == utils.similarity.centered_cosine  (OK)
+
+TASK 5: measured ALL-PAIRS similarity stage (BLOCK = 400 rows)
+  global: 6.29 s for 36,481,600 ordered pair evaluations
+  K= 5: 1.45 s for 7,856,438 evaluations
+  K=10: 0.86 s for 3,954,726 evaluations
+  K=15: 0.62 s for 2,690,070 evaluations
+  K=20: 0.48 s for 2,079,752 evaluations
+  K=30: 0.35 s for 1,410,954 evaluations
+  K=50: 0.26 s for 843,238 evaluations
+
+TASK 5/9: ONLINE cost for the 30 target users (median of 3 repetitions per user)
+  K= 5 done
+  K=10 done
+  K=15 done
+  K=20 done
+  K=30 done
+  K=50 done
+K                                      15                 15                15
+method                          Global CF  Strict clustering  Boundary-relaxed
+requested                            1258               1258              1258
+successful                           1258               1251              1252
+coverage_%                          100.0            99.4436           99.5231
+MAE_own                            0.7298             0.7467            0.7421
+RMSE_own                           0.9409             0.9605            0.9613
+common_pairs                         1251               1251              1251
+MAE_common                         0.7276             0.7467            0.7395
+RMSE_common                         0.939             0.9605             0.955
+similarity_computations_online   181170.0            14078.0           57326.0
+t_similarity_s                     0.6564             0.0971            0.3285
+t_prediction_s                     0.2043             0.1111            0.1218
+t_online_total_s                   0.8607             0.2082            0.4503
+
+consistency with Part 2 (K=15) accuracy/coverage figures: MATCH  (max abs difference 0.000000)
+
+TASK 6: theoretical vs measured reductions
+ K                                          5.00        10.00        15.00        20.00        30.00        50.00
+C_global                            18237780.00  18237780.00  18237780.00  18237780.00  18237780.00  18237780.00
+C_cluster                            3925199.00   1974343.00   1342015.00   1036856.00    702457.00    418599.00
+theoretical_reduction_%                   78.48        89.17        92.64        94.31        96.15        97.70
+theoretical_factor                         4.65         9.24        13.59        17.59        25.96        43.57
+global_time_s                              6.29         6.29         6.29         6.29         6.29         6.29
+cluster_time_s                             1.45         0.86         0.62         0.48         0.35         0.26
+measured_allpairs_time_reduction_%        76.94        86.29        90.13        92.38        94.42        95.87
+measured_allpairs_speedup_x                4.34         7.29        10.14        13.12        17.91        24.24
+online_sims_reduction_strict_%            79.80        89.16        92.23        94.17        96.22        97.74
+online_time_reduction_strict_%            57.69        73.74        75.81        80.35        84.08        87.86
+online_sims_reduction_relaxed_%           16.14        55.25        68.36        76.57        84.07        90.41
+online_time_reduction_relaxed_%            8.96        38.81        47.68        58.50        68.45        78.39
+
+TASK 7: memory (MB) for dense similarity storage
+  K  dense_global_full_MB  dense_global_upper_triangle_MB  cluster_full_MB  cluster_upper_triangle_MB  largest_cluster_block_MB  memory_reduction_full_%
+ 5                278.33                          139.14            59.94                      29.95                     20.57                    78.46
+10                278.33                          139.14            30.17                      15.06                      5.26                    89.16
+15                278.33                          139.14            20.52                      10.24                      2.56                    92.63
+20                278.33                          139.14            15.87                       7.91                      1.99                    94.30
+30                278.33                          139.14            10.76                       5.36                      0.92                    96.13
+50                278.33                          139.14             6.43                       3.19                      0.33                    97.69
+
+TASK 8 /: same K = 15, different comparison counts
+  K                               configuration  min_size  max_size  C_cluster  reduction_%  max_over_mean
+15                      K-means (group result)       163       579    1342015        92.64           1.44
+15                  K-means, 1 restart, seed 1       156       709    1364332        92.52           1.76
+15                  K-means, 1 restart, seed 2       137       664    1337379        92.67           1.65
+15                  K-means, 1 restart, seed 3       173       653    1341607        92.64           1.62
+15                  K-means, 1 restart, seed 4       155       651    1355770        92.57           1.62
+15                  K-means, 1 restart, seed 5       162       659    1328518        92.72           1.64
+15              perfectly balanced (reference)       402       403    1213035        93.35           1.00
+15 one giant cluster + singletons (worst case)         1      6026   18153325         0.46          14.97
+
+TASK 10: offline preprocessing vs online prediction cost
+ K                                       5.0000  10.0000  15.0000  20.0000  30.0000  50.0000
+t_features_s                            0.0012   0.0012   0.0012   0.0012   0.0012   0.0012
+t_kmeans_fit_s_(from_Part1)             0.3390   0.6192   1.1503   1.2758   1.7537   2.1836
+t_centroids_s                           0.0003   0.0004   0.0004   0.0005   0.0006   0.0010
+offline_clustering_total_s              0.3404   0.6207   1.1519   1.2774   1.7555   2.1857
+online_per_user_global_s                0.0287   0.0287   0.0287   0.0287   0.0287   0.0287
+online_per_user_strict_s                0.0121   0.0075   0.0069   0.0056   0.0046   0.0035
+online_per_user_relaxed_s               0.0261   0.0176   0.0150   0.0119   0.0091   0.0062
+saving_per_user_strict_s                0.0166   0.0212   0.0218   0.0231   0.0241   0.0252
+saving_per_user_relaxed_s               0.0026   0.0111   0.0137   0.0168   0.0196   0.0225
+break_even_users_strict                20.5645  29.3393  52.9547  55.4086  72.7716  86.7048
+break_even_users_relaxed              132.3626  55.7468  84.1927  76.1094  89.3877  97.1784
+precompute_all_pairs_global_s           6.2921   6.2921   6.2921   6.2921   6.2921   6.2921
+precompute_all_pairs_cluster_s          1.4511   0.8629   0.6208   0.4795   0.3513   0.2596
+precompute_cluster_incl_clustering_s    1.7915   1.4837   1.7727   1.7569   2.1068   2.4453
+
+All outputs saved in section3_clustering_cf/complexity/results
+total runtime 29.5 s

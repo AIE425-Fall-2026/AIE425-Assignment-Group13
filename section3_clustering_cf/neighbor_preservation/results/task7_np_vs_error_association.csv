@@ -1,0 +1,2 @@
+n_users,spearman_NP_vs_MAE_strict,p_NP_vs_MAE_strict,spearman_NP_vs_deltaMAE(strict-global),p_NP_vs_deltaMAE,mean_deltaMAE_lowest_third_NP,mean_deltaMAE_highest_third_NP,mean_NP,pooled_n,pooled_spearman_NP_vs_deltaMAE,pooled_p
+30,-0.3181838858664059,0.08660792439612165,0.08792562342262514,0.6440658099019798,0.046017194398049695,0.019577329718949665,0.09666666666666666,180,-0.10366435437435158,0.16609899616340942

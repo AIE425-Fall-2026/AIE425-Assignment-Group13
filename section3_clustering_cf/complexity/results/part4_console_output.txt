@@ -1,0 +1,61 @@
+Configuration: user beta=20 k=20; item beta=40 k=20; K=15; relaxation r=3, tau=0.2, c_near=3
+SET U requests: 1258
+clusters: Member 3 clusters sizes [511, 540, 536, 439, 579, 289, 535, 193, 457, 447, 326, 410, 398, 217, 163]
+
+FINAL COMPARISON (identical 30-user test pairs):
+ configuration                             Global user-based CF  Global item-based CF  Strict clustering user CF  Boundary-relaxed clustering CF
+requested                                                 1258                  1258                       1258                            1258
+successful                                                1258                  1258                       1251                            1252
+coverage_%                                               100.0                 100.0                    99.4436                         99.5231
+MAE_own                                                 0.7298                0.7161                     0.7467                          0.7421
+RMSE_own                                                0.9409                0.9171                     0.9605                          0.9613
+MAE_common                                              0.7276                0.7147                     0.7467                          0.7395
+RMSE_common                                              0.939                0.9154                     0.9605                           0.955
+common_pairs                                              1251                  1251                       1251                            1251
+similarity_computations_online                          181170               4660890                      14078                           57326
+sim_time_s                                              0.7804                5.9802                     0.1236                          0.4041
+pred_time_s                                             0.1336                0.0932                     0.0567                          0.0555
+online_runtime_s                                         0.914                6.0733                     0.1804                          0.4596
+ms_per_request                                          0.7265                4.8278                     0.1434                          0.3653
+theoretical_full_population_computations              18237780               6865365                    1342015                         9912570
+est_dense_memory_MB                                   291.8528              109.8755                    21.5206                          90.085
+offline_cost_s                                             0.0                4.1583                     1.1503                          1.1503
+offline_precompute_s_est                              157.1212                4.1583                    26.0394                         82.5087
+online_runtime_if_precomputed_s                         0.1336                0.0533                     0.0567                          0.0555
+
+Item-based with a precomputed matrix: offline build 4.16s (all 6,865,365 pairs, 110 MB); online prediction for the 1258 requests 0.053s
+
+Paired bootstrap (2000 resamples) of MAE differences:
+                         config            reference  MAE_diff  CI95_low  CI95_high  significant
+          Global user-based CF Global item-based CF    0.0129   -0.0046     0.0293        False
+          Global item-based CF Global user-based CF   -0.0129   -0.0293     0.0046        False
+     Strict clustering user CF Global item-based CF    0.0320    0.0112     0.0514         True
+     Strict clustering user CF Global user-based CF    0.0191    0.0009     0.0375         True
+Boundary-relaxed clustering CF Global item-based CF    0.0248    0.0039     0.0439         True
+Boundary-relaxed clustering CF Global user-based CF    0.0119   -0.0059     0.0293        False
+
+Rule: keep configurations with coverage >= 99 %; the most accurate one (lowest MAE on common pairs) is the reference; every configuration whose MAE is NOT significantly worse than the reference (paired bootstrap 95 % CI) is acceptable; among the acceptable ones choose the lowest measured online runtime.
+ACCEPTABLE: ['Global user-based CF', 'Global item-based CF'] 
+RECOMMENDED (similarities computed on demand): Global user-based CF | RECOMMENDED (similarities precomputed offline): Global item-based CF
+# Section 3 Part 4 - decision support (auto-generated numbers; edit the wording for the report)
+
+Rule: keep configurations with coverage >= 99 %; the most accurate one (lowest MAE on common pairs) is the reference; every configuration whose MAE is NOT significantly worse than the reference (paired bootstrap 95 % CI) is acceptable; among the acceptable ones choose the lowest measured online runtime.
+
+**Recommended by the rule - similarities computed on demand: Global user-based CF; similarities precomputed offline: Global item-based CF.**  Cheapest online (on demand): Strict clustering user CF.  Most accurate: Global item-based CF.
+
+Precomputed scenario: online time per request 0.042 ms, offline build 4.2 s (Global item-based CF).
+
+## Three quantitative findings for: 'Is the computationally cheapest solution necessarily the most appropriate?'
+
+1. Accuracy: the cheapest configuration (Strict clustering user CF) has MAE 0.7467 versus 0.7147 for the most accurate (Global item-based CF); difference +0.0320 (95 % CI in part4_bootstrap_mae_differences.csv).
+2. Coverage: Strict clustering user CF answers 99.44 % of requests versus 100.00 % for global user-based CF.
+3. Absolute saving: the cheapest configuration needs 0.14 ms per request versus 0.73 ms for global user-based CF (80 % less time) - a fraction of a millisecond per recommendation request on this dataset, i.e. the absolute saving per user is negligible.
+4. Computations vs time: strict clustering removes 92.2 % of similarity computations but 80.3 % of measured time (fixed costs of slicing and prediction).
+5. Memory: dense global user matrix 292 MB, item matrix 110 MB, cluster-restricted 22 MB.
+
+## Dataset-specific versus general (to be argued in the report)
+
+* Dataset-specific: dense-ish MovieLens 1M (95.5 % sparse, 6,040 users, 3,706 items), only 30 target users, k and beta values, absence of a cold-start problem, ratings 1-5 with strong positivity.
+* Likely to generalise: raw cosine rewards tiny overlaps; discounting by co-rating count is needed; clusters built from rating statistics do not preserve taste neighbours; theoretical comparison reductions overstate time savings; cost drivers shift to user count m versus item count n.
+
+Saved to section3_clustering_cf/final_decision/results
