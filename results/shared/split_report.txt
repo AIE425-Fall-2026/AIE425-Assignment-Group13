@@ -1,0 +1,10 @@
+Split report (seed=425)
+raw_rows: 1000209
+after_invalid_removed: 1000209
+after_duplicates_removed: 1000209
+test rows: 200014 (20.00%), repair moves: 28
+train (80% portion) rows: 800195
+validation rows: 160005 (20.00% of train), repair moves: 34
+train_sub rows: 640190
+eligible target users: 4330, tercile cuts (train count): (81.0, 173.0)
+Selected target users per activity group: 10 low / 10 medium / 10 high

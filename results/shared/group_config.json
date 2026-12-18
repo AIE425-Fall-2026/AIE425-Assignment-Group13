@@ -1,0 +1,8 @@
+{
+  "K": 15,
+  "beta": 20,
+  "k": 20,
+  "best_user_based_method": "mc_cosine",
+  "item_beta": 40,
+  "item_k": 20
+}
