@@ -1,0 +1,21 @@
+item_id,title,group,train_ratings,test_ratings,mean_rating
+2953,Home Alone 2: Lost in New York (1992),frequent,283,58,2.3886925795053005
+345,"Adventures of Priscilla, Queen of the Desert, The (1994)",frequent,380,89,3.8210526315789473
+509,"Piano, The (1993)",frequent,484,124,3.6838842975206614
+246,Hoop Dreams (1994),frequent,580,136,4.189655172413793
+904,Rear Window (1954),frequent,843,207,4.475682087781732
+900,"American in Paris, An (1951)",frequent,274,69,3.875912408759124
+1956,Ordinary People (1980),frequent,399,108,3.9573934837092732
+1345,Carrie (1976),frequent,440,127,3.5931818181818183
+1379,Young Guns II (1990),frequent,299,70,2.8729096989966556
+1270,Back to the Future (1985),frequent,2083,500,3.9956793086893905
+3950,Tigerland (2000),infrequent,40,14,3.75
+1312,Female Perversions (1996),infrequent,23,6,3.0869565217391304
+72,Kicking and Screaming (1995),infrequent,75,18,3.6533333333333333
+3518,"End of Violence, The (1997)",infrequent,46,8,2.891304347826087
+445,Fatal Instinct (1993),infrequent,76,24,2.6842105263157894
+1417,"Portrait of a Lady, The (1996)",infrequent,34,9,2.8823529411764706
+619,Ed (1996),infrequent,23,9,2.5652173913043477
+2168,Dance with Me (1998),infrequent,60,19,3.1
+2630,Besieged (L' Assedio) (1998),infrequent,34,7,3.5588235294117645
+346,Backbeat (1993),infrequent,92,28,3.532608695652174

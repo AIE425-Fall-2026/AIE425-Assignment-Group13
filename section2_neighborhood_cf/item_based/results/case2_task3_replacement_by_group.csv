@@ -1,0 +1,9 @@
+beta,group,pct_replaced,mean_common_raters_before,mean_common_raters_after
+5,frequent,94.0,2.43,15.459999999999999
+5,infrequent,93.0,3.22,5.76
+10,frequent,99.0,2.43,27.22
+10,infrequent,100.0,3.22,10.72
+20,frequent,100.0,2.43,75.05999999999999
+20,infrequent,100.0,3.22,16.44
+40,frequent,100.0,2.43,120.19000000000001
+40,infrequent,100.0,3.22,20.2

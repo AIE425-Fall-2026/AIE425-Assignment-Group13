@@ -1,0 +1,142 @@
+TASK 2: 20 target items selected (tercile cut-offs on training count: 92 / 273); frequent items have 274-2083, infrequent 23-92 training ratings
+Test pairs: SET T = 1630, SET U = 1258, union = 2880;  validation pairs (union) = 2241
+Item-item adjusted cosine matrix: 3706x3706, built in 4.32s, defined entries 65.5%
+
+Item-based selection on validation data: beta = 40, k = 20
+         MAE    RMSE  coverage
+beta                          
+0     0.7184  0.9143     100.0
+5     0.7064  0.9028     100.0
+10    0.6997  0.8976     100.0
+20    0.6951  0.8926     100.0
+40    0.6931  0.8893     100.0
+
+Best user-based method from Part 1: mean-centred cosine, beta=20, k=20 (computed for 1357 users in 41.5s)
+
+==========================================================================================
+CASE STUDY 1: adjusted cosine and item relationships
+TASK 3/4: similarity to eligible candidates (mean over target items by group):
+            eligible_candidates  median_common_raters  max_similarity  share_of_candidates_with_co_le_5
+group                                                                                                  
+frequent                 3251.9                  29.3             1.0                             0.149
+infrequent               2427.5                   6.2             1.0                             0.510
+Top-10 neighbours: median common raters of the listed pairs by group: {'frequent': 2.0, 'infrequent': 3.0} | mean similarity: {'frequent': 0.996, 'infrequent': 1.0}
+
+TASK 5/6: item-based (k=20) vs user-based (mean-centred cosine, beta=20, k=20):
+item_config       adjusted cosine, no discount  adjusted cosine, no discount  adjusted cosine, no discount  adjusted cosine, beta=40  adjusted cosine, beta=40  adjusted cosine, beta=40
+set                        T (20 target items)           U (30 target users)                     T union U       T (20 target items)       U (30 target users)                 T union U
+requested                                 1630                          1258                          2880                      1630                      1258                      2880
+item_successful                           1630                          1258                          2880                      1630                      1258                      2880
+item_coverage_%                          100.0                         100.0                         100.0                     100.0                     100.0                     100.0
+user_successful                           1630                          1258                          2880                      1630                      1258                      2880
+user_coverage_%                          100.0                         100.0                         100.0                     100.0                     100.0                     100.0
+common_pairs                              1630                          1258                          2880                      1630                      1258                      2880
+item_MAE_common                         0.6983                        0.7316                        0.7133                     0.681                    0.7161                    0.6968
+item_RMSE_common                        0.8923                        0.9321                        0.9104                    0.8784                    0.9171                     0.896
+user_MAE_common                         0.6861                        0.7298                        0.7057                    0.6861                    0.7298                    0.7057
+user_RMSE_common                        0.8877                        0.9409                        0.9117                    0.8877                    0.9409                    0.9117
+item_MAE_own                            0.6983                        0.7316                        0.7133                     0.681                    0.7161                    0.6968
+user_MAE_own                            0.6861                        0.7298                        0.7057                    0.6861                    0.7298                    0.7057
+
+TASK 7: pairs predicted by both: 2880; |item - user| >= 1.0 for 22 pairs (0.8%); mean abs difference 0.278
+ user_id  item_id  actual  pred_item  pred_user  user_mean  user_std  item_n  n_item_neighbors  n_user_neighbors
+    4539     1417       1       3.05       1.00       1.80      1.34      34                19                11
+    3993     2382       2       2.74       1.30       3.16      1.04     124                20                20
+    3993     1760       5       2.64       1.23       3.16      1.04     143                20                20
+    3519      888       2       2.67       1.37       3.05      1.02      42                20                20
+    4658      246       4       4.60       3.32       2.39      1.34     580                20                20
+    3993     3268       2       2.74       1.48       3.16      1.04     146                20                20
+TASK 8: Spearman correlation of |item - user| difference with candidate explanatory factors:
+                        feature  spearman_with_abs_diff
+                       user_std                   0.116
+user_deviation_from_global_mean                   0.076
+                         user_n                  -0.003
+                         item_n                  -0.016
+               n_item_neighbors                  -0.092
+                item_nb_mean_co                  -0.022
+               item_nb_mean_sim                   0.033
+               n_user_neighbors                  -0.064
+               user_nb_mean_sim                  -0.067
+Dominant factor among the 50 largest differences (heuristic: largest z-score among the three groups): {'user rating behaviour': 31, 'item overlap': 13, 'neighbourhood composition': 6}
+
+==========================================================================================
+CASE STUDY 2: item-based significance weighting
+TASK 1: common raters for each (target item, candidate) pair: quantiles q10/q50/q90 = [3.0, 12.0, 85.0] ; share with < beta common raters: {5: 0.238, 10: 0.443, 20: 0.625, 40: 0.774}
+TASK 2/3: % of top-10 similar items replaced after discounting, and mean common raters of the lists:
+ beta      group  pct_replaced  mean_common_raters_before  mean_common_raters_after
+    5   frequent          94.0                       2.43                     15.46
+    5 infrequent          93.0                       3.22                      5.76
+   10   frequent          99.0                       2.43                     27.22
+   10 infrequent         100.0                       3.22                     10.72
+   20   frequent         100.0                       2.43                     75.06
+   20 infrequent         100.0                       3.22                     16.44
+   40   frequent         100.0                       2.43                    120.19
+   40 infrequent         100.0                       3.22                     20.20
+TASK 4: accuracy and coverage by beta (test, k=20):
+         MAE            RMSE         coverage       
+set        T       U       T       U        T      U
+beta                                                
+0     0.6983  0.7316  0.8923  0.9321    100.0  100.0
+5     0.6913  0.7264  0.8840  0.9260    100.0  100.0
+10    0.6885  0.7242  0.8833  0.9229    100.0  100.0
+20    0.6862  0.7208  0.8812  0.9202    100.0  100.0
+40    0.6810  0.7161  0.8784  0.9171    100.0  100.0
+TASK 6: effect of discounting for frequently vs infrequently rated target items:
+           MAE            coverage           
+group frequent infrequent frequent infrequent
+beta                                         
+0       0.6902     0.7833    100.0      100.0
+5       0.6850     0.7575    100.0      100.0
+10      0.6810     0.7667    100.0      100.0
+20      0.6772     0.7797    100.0      100.0
+40      0.6717     0.7779    100.0      100.0
+   frequent: MAE 0.6902 -> 0.6717 (change -0.0184) at beta=40
+   infrequent: MAE 0.7833 -> 0.7779 (change -0.0054) at beta=40
+
+==========================================================================================
+  adjusted (user-mean-centred) vs raw item cosine, same prediction rule, k=20, SET T union U, no discount
+                    similarity  n_pred  coverage    MAE   RMSE
+adjusted cosine (user-centred)    2880     100.0 0.7133 0.9104
+ raw item cosine (no centring)    2880     100.0 0.7562 0.9651
+ discounted top-10 pairs with adjusted cosine >= 0.3 and >= 20 common raters: 147; of these |mean-rating difference| >= 0.5 for 31. Largest gaps:
+ target_item  neighbor_item  adjusted_cosine  common_raters  mean_rating_target  mean_rating_neighbor  mean_gap
+        1379           2381            0.593             41               2.873                 1.925     0.948
+        2168           1562            0.768             20               3.100                 2.242     0.858
+         445           2643            0.789             24               2.684                 1.907     0.777
+        3518           2115            0.444             22               2.891                 3.642     0.751
+
+ neighbour stability (mean share of the top-10 list unchanged when the model is refitted on 64 % vs 80 % of the data): {'raw_cosine beta=0': 0.213, 'raw_cosine beta=5': 0.197, 'raw_cosine beta=10': 0.15, 'raw_cosine beta=20': 0.133, 'raw_cosine beta=40': 0.187, 'mc_cosine beta=0': 0.223, 'mc_cosine beta=5': 0.223, 'mc_cosine beta=10': 0.17, 'mc_cosine beta=20': 0.2, 'mc_cosine beta=40': 0.273, 'pearson beta=0': 0.193, 'pearson beta=5': 0.197, 'pearson beta=10': 0.13, 'pearson beta=20': 0.19, 'pearson beta=40': 0.287, 'adjusted_cosine beta=0': 0.32, 'adjusted_cosine beta=40': 0.43}
+ per-user (SET U): item-based worse than user-based for 13 of 30 users; worst cases:
+ user_id    n  MAE_item  MAE_user  item_minus_user activity
+    4346 15.0     0.745     0.642            0.103      low
+    2573 18.0     0.459     0.419            0.040      low
+    5912 32.0     0.924     0.885            0.040   medium
+    5460 18.0     0.393     0.356            0.037      low
+ SET U: item-based coverage 100.00% MAE(own subset) 0.7161 | user-based coverage 100.00% MAE(own subset) 0.7298
+
+==========================================================================================
+CONSOLIDATED COMPARISON (SET U = identical 30-user test pairs; all methods)
+    family      similarity  beta  k  val_MAE  test_MAE  test_RMSE  coverage_%  neighbor_stability_top10  similarity_computations  sim_time_s
+user-based      raw_cosine     0 40   0.7729    0.7783     1.0136       100.0                    0.2133                   181170      0.9810
+user-based      raw_cosine    10 40   0.7669    0.7749     1.0084       100.0                    0.1500                   181170      0.9810
+user-based       mc_cosine     0 20   0.7336    0.7448     0.9495       100.0                    0.2233                   181170      0.8236
+user-based       mc_cosine    20 20   0.7020    0.7298     0.9409       100.0                    0.2000                   181170      0.8236
+user-based         pearson     0 20   0.7310    0.7465     0.9558       100.0                    0.1933                   181170      1.1486
+user-based         pearson    20 20   0.7074    0.7319     0.9443       100.0                    0.1900                   181170      1.1486
+item-based adjusted_cosine     0 20   0.7174    0.7316     0.9321       100.0                    0.3200                  3023280      1.3925
+item-based adjusted_cosine    40 20   0.7036    0.7161     0.9171       100.0                    0.4300                  3023280      1.3821
+Offline item-item matrix (all 6,865,365 pairs): 4.32s, dense 64-bit memory 110 MB; user-user full matrix would need 18,237,780 pairs and 292 MB
+Strongest failure cases (SET U):
+                           method  user_id  item_id  actual  pred  abs_err
+             item-based (beta=40)     5943     1079       1  4.44     3.44
+             item-based (beta=40)     5848     1089       1  4.16     3.16
+             item-based (beta=40)     5912      920       1  3.76     2.76
+             item-based (beta=40)     2233       17       1  3.67     2.67
+             item-based (beta=40)     3297      508       1  3.66     2.66
+user-based mean-centred (beta=20)     5943     1079       1  4.77     3.77
+user-based mean-centred (beta=20)     3993     1760       5  1.23     3.77
+user-based mean-centred (beta=20)     3993     2028       1  4.18     3.18
+user-based mean-centred (beta=20)     5848     1089       1  4.12     3.12
+user-based mean-centred (beta=20)     5943      919       2  5.00     3.00
+
+RECOMMENDATION (evidence-based): {'similarity': 'mc_cosine', 'family': 'user-based', 'beta': 20, 'k': 20, 'val_MAE': 0.7019986450180433, 'test_MAE': 0.7297979722243071, 'test_coverage': 100.0, 'criterion': 'lowest validation MAE among all configurations of the consolidated table (ties -> fewer similarity computations)'}

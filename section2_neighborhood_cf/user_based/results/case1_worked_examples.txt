@@ -1,0 +1,39 @@
+Case target 122: neighbour 862 is rank 4 by raw cosine, rank 1731 by MC cosine, rank 20 by Pearson
+  pair target=122 (mean 2.833, n=42), neighbour=862 (mean 3.703, n=91), co-rated=3
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+    260    3    3 |    0.167   -0.703 |     -0.667       -0.667
+   1198    4    4 |    1.167    0.297 |      0.333        0.333
+   2858    4    4 |    1.167    0.297 |      0.333        0.333
+  raw cosine  = 41.000 / (6.403 x 6.403) = 1.0000
+  MC cosine   = 0.575 / (1.658 x 0.819) = 0.4235
+  Pearson     = 0.667 / (0.816 x 0.816) = 1.0000
+  --- opposite direction: neighbour 3253 is rank 7 by MC but rank 11 by raw cosine
+  pair target=122 (mean 2.833, n=42), neighbour=3253 (mean 3.838, n=142), co-rated=3
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+    223    4    4 |    1.167    0.162 |      0.000        0.000
+   2028    4    4 |    1.167    0.162 |      0.000        0.000
+   2858    4    4 |    1.167    0.162 |      0.000        0.000
+  raw cosine  = 48.000 / (6.928 x 6.928) = 1.0000
+  MC cosine   = 0.567 / (2.021 x 0.281) = 1.0000
+  Pearson     = 0.000 / (0.000 x 0.000) = nan
+
+Case target 880: neighbour 220 is rank 1 by raw cosine, rank 141 by MC cosine, rank 3 by Pearson
+  pair target=880 (mean 3.473, n=91), neighbour=220 (mean 4.163, n=86), co-rated=4
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+      1    5    5 |    1.527    0.837 |      0.250        0.250
+   1617    5    5 |    1.527    0.837 |      0.250        0.250
+   2628    4    4 |    0.527   -0.163 |     -0.750       -0.750
+   3114    5    5 |    1.527    0.837 |      0.250        0.250
+  raw cosine  = 91.000 / (9.539 x 9.539) = 1.0000
+  MC cosine   = 3.751 / (2.698 x 1.459) = 0.9528
+  Pearson     = 0.750 / (0.866 x 0.866) = 1.0000
+  --- opposite direction: neighbour 2591 is rank 4 by MC but rank 11 by raw cosine
+  pair target=880 (mean 3.473, n=91), neighbour=2591 (mean 3.794, n=34), co-rated=4
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+      1    5    4 |    1.527    0.206 |      0.000        0.000
+    589    5    4 |    1.527    0.206 |      0.000        0.000
+   1210    5    4 |    1.527    0.206 |      0.000        0.000
+   2571    5    4 |    1.527    0.206 |      0.000        0.000
+  raw cosine  = 80.000 / (10.000 x 8.000) = 1.0000
+  MC cosine   = 1.258 / (3.055 x 0.412) = 1.0000
+  Pearson     = 0.000 / (0.000 x 0.000) = nan

@@ -1,0 +1,13 @@
+method,beta,pct_neighbors_replaced_mean,pct_replaced_min,pct_replaced_max
+raw_cosine,5,72.33333333333333,0.0,100.0
+raw_cosine,10,100.0,100.0,100.0
+raw_cosine,20,100.0,100.0,100.0
+raw_cosine,40,100.0,100.0,100.0
+mc_cosine,5,90.66666666666667,60.0,100.0
+mc_cosine,10,99.66666666666667,90.0,100.0
+mc_cosine,20,100.0,100.0,100.0
+mc_cosine,40,100.0,100.0,100.0
+pearson,5,65.33333333333333,0.0,100.0
+pearson,10,99.0,90.0,100.0
+pearson,20,100.0,100.0,100.0
+pearson,40,100.0,100.0,100.0

@@ -1,0 +1,10 @@
+{
+  "similarity": "mc_cosine",
+  "family": "user-based",
+  "beta": 20,
+  "k": 20,
+  "val_MAE": 0.7019986450180433,
+  "test_MAE": 0.7297979722243071,
+  "test_coverage": 100.0,
+  "criterion": "lowest validation MAE among all configurations of the consolidated table (ties -> fewer similarity computations)"
+}

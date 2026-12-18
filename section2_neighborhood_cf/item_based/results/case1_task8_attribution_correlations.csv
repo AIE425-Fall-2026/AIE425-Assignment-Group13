@@ -1,0 +1,10 @@
+feature,spearman_with_abs_diff
+user_std,0.11645959058531684
+user_deviation_from_global_mean,0.07616850764882731
+user_n,-0.0031637172807958457
+item_n,-0.016062023801083715
+n_item_neighbors,-0.09185878758036779
+item_nb_mean_co,-0.021736019505918355
+item_nb_mean_sim,0.03321463477603714
+n_user_neighbors,-0.0637522513110957
+user_nb_mean_sim,-0.06704726238907689

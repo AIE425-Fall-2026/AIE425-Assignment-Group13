@@ -1,0 +1,216 @@
+========================================================================================== 
+CASE STUDY 1: similarity ranking reversal  (test-phase similarities, no discounting, top-10)
+Targets whose top-10 sets share at most 5 of 10 neighbours between at least two methods: 30 of 30
+Mean top-10 overlap raw/MC 2.40, raw/Pearson 4.33, MC/Pearson 0.50
+Five most changed cases (identity changes):
+ user_id activity  overlap_raw_vs_mc  overlap_raw_vs_pearson  overlap_mc_vs_pearson
+     122      low                  6                       0                      0
+     880   medium                  3                       5                      0
+     885      low                  3                       7                      0
+    1540   medium                  5                       1                      0
+    1648   medium                  1                       3                      0
+
+WORKED EXAMPLES (ratings, centring, similarity scores, rankings) for the two most reversed cases:
+Case target 122: neighbour 862 is rank 4 by raw cosine, rank 1731 by MC cosine, rank 20 by Pearson
+  pair target=122 (mean 2.833, n=42), neighbour=862 (mean 3.703, n=91), co-rated=3
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+    260    3    3 |    0.167   -0.703 |     -0.667       -0.667
+   1198    4    4 |    1.167    0.297 |      0.333        0.333
+   2858    4    4 |    1.167    0.297 |      0.333        0.333
+  raw cosine  = 41.000 / (6.403 x 6.403) = 1.0000
+  MC cosine   = 0.575 / (1.658 x 0.819) = 0.4235
+  Pearson     = 0.667 / (0.816 x 0.816) = 1.0000
+  --- opposite direction: neighbour 3253 is rank 7 by MC but rank 11 by raw cosine
+  pair target=122 (mean 2.833, n=42), neighbour=3253 (mean 3.838, n=142), co-rated=3
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+    223    4    4 |    1.167    0.162 |      0.000        0.000
+   2028    4    4 |    1.167    0.162 |      0.000        0.000
+   2858    4    4 |    1.167    0.162 |      0.000        0.000
+  raw cosine  = 48.000 / (6.928 x 6.928) = 1.0000
+  MC cosine   = 0.567 / (2.021 x 0.281) = 1.0000
+  Pearson     = 0.000 / (0.000 x 0.000) = nan
+Case target 880: neighbour 220 is rank 1 by raw cosine, rank 141 by MC cosine, rank 3 by Pearson
+  pair target=880 (mean 3.473, n=91), neighbour=220 (mean 4.163, n=86), co-rated=4
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+      1    5    5 |    1.527    0.837 |      0.250        0.250
+   1617    5    5 |    1.527    0.837 |      0.250        0.250
+   2628    4    4 |    0.527   -0.163 |     -0.750       -0.750
+   3114    5    5 |    1.527    0.837 |      0.250        0.250
+  raw cosine  = 91.000 / (9.539 x 9.539) = 1.0000
+  MC cosine   = 3.751 / (2.698 x 1.459) = 0.9528
+  Pearson     = 0.750 / (0.866 x 0.866) = 1.0000
+  --- opposite direction: neighbour 2591 is rank 4 by MC but rank 11 by raw cosine
+  pair target=880 (mean 3.473, n=91), neighbour=2591 (mean 3.794, n=34), co-rated=4
+  item   r_u  r_v | r_u-mu_u  r_v-mu_v | r_u-mean_c(u) r_v-mean_c(v)
+      1    5    4 |    1.527    0.206 |      0.000        0.000
+    589    5    4 |    1.527    0.206 |      0.000        0.000
+   1210    5    4 |    1.527    0.206 |      0.000        0.000
+   2571    5    4 |    1.527    0.206 |      0.000        0.000
+  raw cosine  = 80.000 / (10.000 x 8.000) = 1.0000
+  MC cosine   = 1.258 / (3.055 x 0.412) = 1.0000
+  Pearson     = 0.000 / (0.000 x 0.000) = nan
+
+Case study 1 accuracy (test, beta=none, k=10):
+    method  n_pred  coverage    MAE   RMSE
+raw_cosine    1258     100.0 0.8018 1.0452
+ mc_cosine    1258     100.0 0.7699 0.9827
+   pearson    1258     100.0 0.7673 0.9837
+Computation time of the similarity stage for the 30 targets (s): raw_cosine=1.06, mc_cosine=0.84, pearson=1.28; 30 x 6039 similarities each
+
+  Constructed example: u=(4,5,4,5), v=(5,4,5,4)
+   raw cosine = 0.9756;  Pearson = -1.0000
+   Real data: 1224 target-candidate pairs (co>=5) have raw cosine >= 0.95 and Pearson <= -0.5; examples:
+ target  cand  co  raw_cosine  pearson
+    122   711   5       0.970     -1.0
+    885  1959   5       0.984     -1.0
+    885  1894   7       0.980     -1.0
+   2648  1745   7       0.988     -1.0
+
+  Users where mean-centred cosine is WORSE than raw cosine: 12 of 30; overall MAE raw 0.8018 vs MC 0.7699
+ user_id activity  n_test  MAE_raw_cosine  MAE_mc_cosine
+    3714      low      10          0.5602         1.3543
+     122      low      15          0.5132         0.8314
+    2666      low      14          0.6500         0.7875
+    2681     high      49          0.7493         0.8500
+    2573      low      18          0.5724         0.6574
+
+  Requests where the neighbour SET differs but predictions differ by < 0.01: 53 of 2496 requests with different sets
+     pair  user_id  item_id  actual  pred_A  pred_B  abs_diff  neighbors_in_common
+raw vs MC     5848     3105       4  3.9020  3.9078    0.0058                    3
+raw vs MC     2233      489       2  2.7991  2.7930    0.0061                    3
+raw vs MC     4784     1188       5  4.3002  4.2971    0.0031                    4
+raw vs MC     4784      595       5  3.7996  3.7982    0.0014                    4
+
+==========================================================================================
+CASE STUDY 2: discount factor
+Overlap distribution over defined target-candidate pairs: {'q10': 3.0, 'q25': 5.0, 'q50': 11.0, 'q75': 23.0, 'q90': 45.0, 'q99': 126.0} | share of pairs with co-rated < beta: {5: 0.198, 10: 0.443, 20: 0.694, 40: 0.877}
+Percentage of the top-10 neighbours replaced after discounting:
+method  mc_cosine  pearson  raw_cosine
+beta                                  
+5            90.7     65.3        72.3
+10           99.7     99.0       100.0
+20          100.0    100.0       100.0
+40          100.0    100.0       100.0
+
+Test accuracy by beta (k=10):
+method  mc_cosine  pearson  raw_cosine
+beta                                  
+0          0.7699   0.7673      0.8018
+5          0.7606   0.7591      0.7983
+10         0.7564   0.7502      0.8025
+20         0.7455   0.7438      0.7944
+40         0.7404   0.7477      0.7926
+(MAE)
+method  mc_cosine  pearson  raw_cosine
+beta                                  
+0          0.9827   0.9837      1.0452
+5          0.9706   0.9715      1.0415
+10         0.9692   0.9628      1.0458
+20         0.9610   0.9577      1.0383
+40         0.9631   0.9647      1.0319
+(RMSE)
+method  mc_cosine  pearson  raw_cosine
+beta                                  
+0           100.0    100.0       100.0
+5           100.0    100.0       100.0
+10          100.0    100.0       100.0
+20          100.0    100.0       100.0
+40          100.0    100.0       100.0
+(coverage %)
+Validation-selected beta per method (criterion: lowest validation MAE, RMSE as tie-break, coverage >= 95 % of the best coverage): {'raw_cosine': 10, 'mc_cosine': 20, 'pearson': 20}
+Validation MAE by beta:
+method  mc_cosine  pearson  raw_cosine
+beta                                  
+0          0.7603   0.7558      0.8087
+5          0.7321   0.7377      0.7867
+10         0.7259   0.7233      0.7835
+20         0.7227   0.7225      0.7989
+40         0.7291   0.7389      0.8001
+Raw cosine (beta=10): discounting improved 549 requests, worsened 580, unchanged 129
+Mean-centred cosine (beta=20): discounting improved 625 requests, worsened 589, unchanged 44
+Pearson (beta=20): discounting improved 634 requests, worsened 571, unchanged 53
+   method  beta  user_id  item_id  actual  pred_before  pred_after  abs_err_before  abs_err_after  improvement   effect
+mc_cosine    20     3714     1732       4        2.414       3.797           1.586          0.203        1.383 improves
+mc_cosine    20     2681     1394       4        2.682       3.999           1.318          0.001        1.318 improves
+mc_cosine    20     3603     1645       5        2.249       3.547           2.751          1.453        1.297 improves
+mc_cosine    20     3603     3717       4        2.841       1.334           1.159          2.666       -1.508  worsens
+mc_cosine    20     2648     3396       3        3.001       4.340           0.001          1.340       -1.339  worsens
+mc_cosine    20     1648     3168       3        3.004       4.062           0.004          1.062       -1.058  worsens
+
+Negative similarities (beta=20):
+   method  defined_pairs  negative_share  mean_neg_before  mean_neg_after_beta20  mean_abs_before  mean_abs_after
+mc_cosine         166589          0.2930          -0.2876                -0.1019           0.2876          0.1019
+  pearson         154615          0.3013          -0.3243                -0.1224           0.3243          0.1224
+Share of candidates with UNDEFINED similarity (<2 co-ratings or zero variance), mean over targets: {'raw_cosine': 0.08, 'mc_cosine': 0.08, 'pearson': 0.147}
+Policy: negative and undefined similarities are excluded from neighbour selection and prediction (never replaced by 0).  Discounting multiplies by a factor in (0,1], so a negative similarity moves TOWARDS zero (its numerical value increases, its magnitude shrinks) but never changes sign.
+ example: s=-0.90 with 3 co-rated items -> DS(beta=20) = -0.90*3/20 = -0.135 (value increased, |value| reduced).
+
+  coverage (%) with DS weighting vs hard minimum-overlap rule (k=10):
+variant DS (weighting only)                    hard minimum overlap co>=beta                   
+method            mc_cosine pearson raw_cosine                     mc_cosine pearson raw_cosine
+beta                                                                                           
+0                     100.0   100.0      100.0                        100.00  100.00     100.00
+5                     100.0   100.0      100.0                        100.00  100.00     100.00
+10                    100.0   100.0      100.0                        100.00  100.00     100.00
+20                    100.0   100.0      100.0                         99.92   99.92      99.92
+40                    100.0   100.0      100.0                         94.99   94.99      94.99
+
+  beta with the lowest validation MAE per method: {'raw_cosine': 10, 'mc_cosine': 20, 'pearson': 20} | lowest TEST MAE per method: {'raw_cosine': 40, 'mc_cosine': 40, 'pearson': 20}
+
+  example (MC cosine, beta=20): {'target': 5848, 'A': 3899, 'B': 2, 's_A': 1.0, 'co_A': 2, 's_B': 0.1144, 'co_B': 39, 'DS_A': 0.1, 'DS_B': 0.1144}
+   A has the higher original similarity (1.000) but only 2 co-rated items; B has 0.114 with 39 co-rated items. After discounting A=0.100 < B=0.114, so B's weight in the prediction exceeds A's.
+
+==========================================================================================
+CASE STUDY 3: neighbourhood size k  (best configuration of each method = validation-selected beta)
+TEST MAE by k:
+method  mc_cosine  pearson  raw_cosine
+k                                     
+5          0.7786   0.7805      0.8343
+10         0.7455   0.7438      0.8025
+20         0.7298   0.7319      0.7861
+40         0.7257   0.7264      0.7749
+TEST RMSE by k:
+method  mc_cosine  pearson  raw_cosine
+k                                     
+5          1.0054   1.0081      1.0820
+10         0.9610   0.9577      1.0458
+20         0.9409   0.9443      1.0246
+40         0.9354   0.9357      1.0084
+TEST coverage % by k (identical for every k: k is a maximum, any single eligible rater gives a prediction):
+method  mc_cosine  pearson  raw_cosine
+k                                     
+5           100.0    100.0       100.0
+10          100.0    100.0       100.0
+20          100.0    100.0       100.0
+40          100.0    100.0       100.0
+Mean number of neighbours actually used per prediction:
+method  mc_cosine  pearson  raw_cosine
+k                                     
+5            5.00     5.00        5.00
+10           9.99     9.99        9.99
+20          19.95    19.94       19.96
+40          39.69    39.67       39.76
+Validation-selected k (smallest k within 0.5 % of the best validation MAE): {'raw_cosine': 40, 'mc_cosine': 20, 'pearson': 20}
+
+Users (mean-centred cosine, beta=20) whose MAE is HIGHER with k=40 than k=5: 6 of 30  (by activity: {'low': 5, 'medium': 1})
+ user_id activity  MAE_k5  MAE_k10  MAE_k20  MAE_k40
+    3714      low  1.0225   1.0653   1.0978   1.1291
+     122      low  0.6725   0.7356   0.7331   0.7287
+    3297   medium  0.8327   0.8352   0.8796   0.8847
+     885      low  0.3856   0.3756   0.4188   0.4227
+    4346      low  0.6446   0.5905   0.6421   0.6797
+Distribution of each user's best k: {5: 3, 10: 5, 20: 6, 40: 16}
+Do more neighbours always give more rating evidence for the target item?
+ k  mean_neighbors_used  share_requests_with_fewer_than_k  share_requests_with_exactly_k
+ 5                5.000                             0.000                          1.000
+10                9.990                             0.003                          0.997
+20               19.947                             0.007                          0.993
+40               39.692                             0.020                          0.980
+
+Best configuration per similarity measure:
+    method  beta  k  val_MAE  val_RMSE  test_MAE  test_RMSE  test_coverage  similarity_computations  sim_time_s
+raw_cosine    10 40   0.7669    0.9911    0.7749     1.0084          100.0                   181170      1.0595
+ mc_cosine    20 20   0.7020    0.8973    0.7298     0.9409          100.0                   181170      0.8380
+   pearson    20 20   0.7074    0.9060    0.7319     0.9443          100.0                   181170      1.2775
+Best user-based configuration by validation MAE: Mean-centred cosine  beta=20  k=20
+Wrote beta/k of the mean-centred cosine to results/shared/group_config.json -> {'K': 15, 'beta': 20, 'k': 20, 'best_user_based_method': 'mc_cosine'}
